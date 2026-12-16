@@ -27,6 +27,15 @@ jobs:
       - name: Accept Android licenses
         run: yes | sdkmanager --licenses > /dev/null || true
 
+      - name: Generate debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore taqriri_src/debug.keystore \
+            -storepass android -keypass android \
+            -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build Debug APK
         run: |
           GRADLEW=$(find taqriri_src -name gradlew | head -n 1)
